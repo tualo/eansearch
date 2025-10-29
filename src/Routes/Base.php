@@ -1,29 +1,32 @@
 <?php
+
 namespace Tualo\Office\EANSearch\Routes;
+
 use Tualo\Office\Basic\TualoApplication;
 use Tualo\Office\Basic\Route;
 use Tualo\Office\Basic\IRoute;
 use Tualo\Office\EANSearch\API;
 
 
-class Base implements IRoute{
-    public static function register(){
+class Base extends \Tualo\Office\Basic\RouteWrapper
+{
+    public static function register()
+    {
 
-        Route::add('/eansearch/(?P<ean>[0-9]+)',function($matches){
+        Route::add('/eansearch/(?P<ean>[0-9]+)', function ($matches) {
             TualoApplication::contenttype('application/json');
-            try{
+            try {
                 $result = API::query(
                     $matches['ean']
                 );
 
-                TualoApplication::result('time',time() );
-                TualoApplication::result('data',$result );
-                TualoApplication::result('success',true );
-
-            }catch(\Exception $e){
+                TualoApplication::result('time', time());
+                TualoApplication::result('data', $result);
+                TualoApplication::result('success', true);
+            } catch (\Exception $e) {
                 TualoApplication::result('msg', $e->getMessage());
             }
-        },array('get','post'),true);
+        }, array('get', 'post'), true);
     }
 }
 
